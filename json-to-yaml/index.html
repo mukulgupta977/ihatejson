@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>JSON to YAML Converter: free, private, in-browser | ihatejson</title>
+<meta name="description" content="Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.">
+<link rel="canonical" href="https://ihatejson.com/json-to-yaml/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ihatejson">
+<meta property="og:title" content="JSON to YAML Converter: free, private, in-browser | ihatejson">
+<meta property="og:description" content="Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.">
+<meta property="og:url" content="https://ihatejson.com/json-to-yaml/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to YAML Converter","url":"https://ihatejson.com/json-to-yaml/","description":"Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are some strings quoted?","acceptedAnswer":{"@type":"Answer","text":"YAML quietly turns values like yes, no, on, off, 1.0 and 2024-01-01 into booleans, numbers or dates (the famous “Norway problem”, where NO becomes false). We quote anything ambiguous so your data means exactly what it meant in JSON."}},{"@type":"Question","name":"How are multi-line strings written?","acceptedAnswer":{"@type":"Answer","text":"As YAML block literals (|), so they stay readable instead of turning into one long line full of \\n."}},{"@type":"Question","name":"Is it safe for Kubernetes and GitHub Actions?","acceptedAnswer":{"@type":"Answer","text":"Yes. The output is standard YAML 1.2 that kubectl, Docker Compose, Helm and GitHub Actions all read."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="logo" href="../">ihate<span>{json}</span></a>
+    <div class="nav-links"><a href="../">Formatter</a><a href="../json-to-csv/">JSON → CSV</a><a href="../csv-to-json/">CSV → JSON</a><a href="../json-to-yaml/" aria-current="page">YAML</a><a href="../json-to-typescript/">TypeScript</a><a href="../json-diff/">Diff</a></div>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z"/></svg></button>
+  </div>
+</nav>
+<main id="main">
+<header class="hero">
+  <h1>JSON to YAML.</h1>
+  <p class="sub">Clean, correctly quoted YAML for configs, Kubernetes manifests and CI pipelines.</p>
+  <a class="privacy-pill" href="../privacy/"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg> Runs 100% in your browser. Nothing is uploaded or stored.</a>
+</header>
+
+<section class="tool" aria-label="JSON to YAML converter">
+  <div class="toolbar"><span class="opt-label">Indent</span>
+    <div class="seg" role="radiogroup" aria-label="Indent"><input type="radio" name="indent" id="indent-2" value="2" checked><label for="indent-2">2 spaces</label><input type="radio" name="indent" id="indent-4" value="4"><label for="indent-4">4 spaces</label></div>
+  </div>
+  <div class="panes">
+    <div class="pane">
+      <div class="pane-h">
+        <span class="pane-t">JSON</span>
+        <div class="pane-a">
+          <button class="link" type="button" data-act="sample" data-target="in">Sample</button>
+          <label class="link">Open file<input type="file" data-upload="in" hidden></label>
+          <button class="link" type="button" data-act="clear" data-target="in">Clear</button>
+        </div>
+      </div>
+      <textarea id="in" data-drop wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste JSON here, or drop a file" aria-label="JSON"></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-h">
+        <span class="pane-t">YAML</span>
+        <div class="pane-a">
+          <button class="link" type="button" data-act="copy" data-target="out">Copy</button>
+          <button class="link" type="button" data-act="download" data-target="out" data-name="data.yaml" data-type="application/yaml">Download</button>
+        </div>
+      </div>
+      <textarea id="out" wrap="off" readonly spellcheck="false" aria-label="YAML"></textarea>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="errbox" id="err" hidden></div>
+</section>
+
+
+<section class="section">
+  <h2>Questions, answered.</h2>
+  <p class="lead">Short answers. No fluff. Unlike most JSON.</p>
+  <div class="faq">
+    <details><summary>Why are some strings quoted?</summary><p>YAML quietly turns values like yes, no, on, off, 1.0 and 2024-01-01 into booleans, numbers or dates (the famous “Norway problem”, where NO becomes false). We quote anything ambiguous so your data means exactly what it meant in JSON.</p></details>
+    <details><summary>How are multi-line strings written?</summary><p>As YAML block literals (|), so they stay readable instead of turning into one long line full of \n.</p></details>
+    <details><summary>Is it safe for Kubernetes and GitHub Actions?</summary><p>Yes. The output is standard YAML 1.2 that kubectl, Docker Compose, Helm and GitHub Actions all read.</p></details>
+    <details><summary>Is my data uploaded?</summary><p>No. The conversion runs entirely in your browser.</p></details>
+  </div>
+</section>
+<section class="section">
+  <h2>More ways to hate JSON less.</h2>
+  <p class="lead">Every tool is free, instant and private.</p>
+  <div class="tools-grid">
+    <a class="tool-card" href="../"><h3>JSON Formatter</h3><p>Beautify, validate, minify and auto-fix broken JSON.</p><span>Open →</span></a>
+    <a class="tool-card" href="../json-to-csv/"><h3>JSON to CSV</h3><p>Turn arrays of objects into spreadsheets.</p><span>Open →</span></a>
+    <a class="tool-card" href="../csv-to-json/"><h3>CSV to JSON</h3><p>Paste a spreadsheet, get clean, typed JSON.</p><span>Open →</span></a>
+    <a class="tool-card" href="../json-to-typescript/"><h3>JSON to TypeScript</h3><p>Generate interfaces from real API responses.</p><span>Open →</span></a>
+    <a class="tool-card" href="../json-diff/"><h3>JSON Diff</h3><p>See exactly what changed between two JSONs.</p><span>Open →</span></a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="../privacy/">How we guarantee this</a>.</p>
+    <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
+    <div class="footer-row">
+      <span>Copyright © 2026 ihatejson. Made by people who also hate JSON.</span>
+      <nav aria-label="Footer"><a href="../">JSON Formatter</a><a href="../json-to-csv/">JSON to CSV</a><a href="../csv-to-json/">CSV to JSON</a><a href="../json-to-yaml/">JSON to YAML</a><a href="../json-to-typescript/">JSON to TypeScript</a><a href="../json-diff/">JSON Diff</a><a href="../privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/core.js"></script>
+<script src="../assets/json-to-yaml.js"></script>
+</body>
+</html>
