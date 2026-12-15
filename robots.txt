@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ihatejson.com/sitemap.xml
+Sitemap: https://ihatejson.dev/sitemap.xml

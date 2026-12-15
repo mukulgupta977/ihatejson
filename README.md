@@ -38,12 +38,12 @@ python3 -m http.server 8000
 
 1. Create a GitHub repo (e.g. `ihatejson`) and push this folder to `main`.
 2. In the repo, go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then `main` / `root`.
-3. Custom domain: buy `ihatejson.com` (or similar), add a `CNAME` file containing just the domain,
+3. Custom domain: the domain is `ihatejson.dev` (set in the `CNAME` file),
    and point the DNS at GitHub Pages (four `A` records plus a `www` CNAME; see GitHub's docs).
    Then tick **Enforce HTTPS**.
-4. If your domain isn't `ihatejson.com`, update `SITE` in `scripts/build.mjs` and rebuild
+4. If the domain ever changes, update `SITE` in `scripts/build.mjs` and rebuild
    (it's used in canonical URLs and the sitemap).
-5. Submit `https://yourdomain/sitemap.xml` in Google Search Console.
+5. Submit `https://ihatejson.dev/sitemap.xml` in Google Search Console.
 
 ## Before adding ads or analytics
 

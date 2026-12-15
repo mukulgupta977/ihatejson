@@ -7,19 +7,19 @@
 <meta name="referrer" content="no-referrer">
 <title>JSON to TypeScript Interface Generator: free, in-browser | ihatejson</title>
 <meta name="description" content="Generate TypeScript interfaces or types from JSON. Merges array items, detects optional fields and nullable values. Private, runs 100% in your browser.">
-<link rel="canonical" href="https://ihatejson.com/json-to-typescript/">
+<link rel="canonical" href="https://ihatejson.dev/json-to-typescript/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ihatejson">
 <meta property="og:title" content="JSON to TypeScript Interface Generator: free, in-browser | ihatejson">
 <meta property="og:description" content="Generate TypeScript interfaces or types from JSON. Merges array items, detects optional fields and nullable values. Private, runs 100% in your browser.">
-<meta property="og:url" content="https://ihatejson.com/json-to-typescript/">
+<meta property="og:url" content="https://ihatejson.dev/json-to-typescript/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to TypeScript Interface Generator","url":"https://ihatejson.com/json-to-typescript/","description":"Generate TypeScript interfaces or types from JSON. Merges array items, detects optional fields and nullable values. Private, runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to TypeScript Interface Generator","url":"https://ihatejson.dev/json-to-typescript/","description":"Generate TypeScript interfaces or types from JSON. Merges array items, detects optional fields and nullable values. Private, runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are arrays of objects handled?","acceptedAnswer":{"@type":"Answer","text":"Every item in the array is merged into one interface. A key that appears in only some items becomes optional (key?: type), and a value that is sometimes null becomes type | null."}},{"@type":"Question","name":"Does it create separate interfaces for nested objects?","acceptedAnswer":{"@type":"Answer","text":"Yes. Nested objects get their own named interfaces (posts → Post, categories → Category), and identical shapes are reused instead of duplicated."}},{"@type":"Question","name":"interface or type?","acceptedAnswer":{"@type":"Answer","text":"Both work the same for data shapes. Interfaces are the default. Switch on “Use type aliases” if your codebase prefers type."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your JSON, which may well be a real API response with real customer data, never leaves your browser."}}]}</script>
 </head>
 <body>

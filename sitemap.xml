@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ihatejson.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ihatejson.com/json-to-csv/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihatejson.com/csv-to-json/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihatejson.com/json-to-yaml/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihatejson.com/json-to-typescript/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihatejson.com/json-diff/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihatejson.com/privacy/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ihatejson.dev/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ihatejson.dev/json-to-csv/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ihatejson.dev/csv-to-json/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ihatejson.dev/json-to-yaml/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ihatejson.dev/json-to-typescript/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ihatejson.dev/json-diff/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ihatejson.dev/privacy/</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>

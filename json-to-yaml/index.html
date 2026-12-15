@@ -7,19 +7,19 @@
 <meta name="referrer" content="no-referrer">
 <title>JSON to YAML Converter: free, private, in-browser | ihatejson</title>
 <meta name="description" content="Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.">
-<link rel="canonical" href="https://ihatejson.com/json-to-yaml/">
+<link rel="canonical" href="https://ihatejson.dev/json-to-yaml/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ihatejson">
 <meta property="og:title" content="JSON to YAML Converter: free, private, in-browser | ihatejson">
 <meta property="og:description" content="Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.">
-<meta property="og:url" content="https://ihatejson.com/json-to-yaml/">
+<meta property="og:url" content="https://ihatejson.dev/json-to-yaml/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/theme.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to YAML Converter","url":"https://ihatejson.com/json-to-yaml/","description":"Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to YAML Converter","url":"https://ihatejson.dev/json-to-yaml/","description":"Convert JSON to clean, correctly quoted YAML for Kubernetes, Docker Compose, GitHub Actions and config files. Runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are some strings quoted?","acceptedAnswer":{"@type":"Answer","text":"YAML quietly turns values like yes, no, on, off, 1.0 and 2024-01-01 into booleans, numbers or dates (the famous “Norway problem”, where NO becomes false). We quote anything ambiguous so your data means exactly what it meant in JSON."}},{"@type":"Question","name":"How are multi-line strings written?","acceptedAnswer":{"@type":"Answer","text":"As YAML block literals (|), so they stay readable instead of turning into one long line full of \\n."}},{"@type":"Question","name":"Is it safe for Kubernetes and GitHub Actions?","acceptedAnswer":{"@type":"Answer","text":"Yes. The output is standard YAML 1.2 that kubectl, Docker Compose, Helm and GitHub Actions all read."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser."}}]}</script>
 </head>
 <body>

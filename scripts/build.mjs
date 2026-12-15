@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://ihatejson.com'; // <- change if you use a different domain
+const SITE = 'https://ihatejson.dev';
 const YEAR = new Date().getFullYear();
 const UPDATED = 'December 15, 2026';
 
