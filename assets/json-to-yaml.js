@@ -64,14 +64,14 @@ I.samples.in = JSON.stringify({
 const inp = $('#in'), out = $('#out'), st = $('#status'), errBox = $('#err');
 function run() {
   const text = inp.value;
-  errBox.hidden = true;
+  I.hideError(errBox);
   if (!text.trim()) { out.value = ''; I.setStatus(st, '', 'Paste JSON to get YAML. Indentation drama included free.'); return; }
   let data;
   try { data = I.parse(text); }
   catch (e) {
     out.value = '';
     I.setStatus(st, 'err', 'Invalid JSON');
-    I.showError(errBox, text, e, { onFix: () => I.fixInto(inp), onJump: () => I.jumpTo(inp, e.pos) });
+    I.showError(errBox, text, e, { input: inp, onFix: () => I.fixInto(inp), onJump: () => I.jumpTo(inp, e.pos) });
     return;
   }
   out.value = toYAML(data, ' '.repeat(Number(I.radio('indent')) || 2));

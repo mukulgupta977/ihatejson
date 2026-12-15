@@ -40,11 +40,11 @@ const LIMIT = 2000;
 const preview = v => { const s = v === undefined ? '' : I.stringify(v, 0); return s.length > 160 ? s.slice(0, 160) + '\u2026' : s; };
 
 function run() {
-  errA.hidden = errB.hidden = true;
+  I.hideError(errA); I.hideError(errB);
   if (!A.value.trim() || !B.value.trim()) { box.hidden = true; I.setStatus(st, '', 'Paste the original on the left and the changed version on the right.'); return; }
   let a, b, bad = false;
-  try { a = I.parse(A.value); } catch (e) { bad = true; I.showError(errA, A.value, e, { label: 'Original', onFix: () => I.fixInto(A), onJump: () => I.jumpTo(A, e.pos) }); }
-  try { b = I.parse(B.value); } catch (e) { bad = true; I.showError(errB, B.value, e, { label: 'Modified', onFix: () => I.fixInto(B), onJump: () => I.jumpTo(B, e.pos) }); }
+  try { a = I.parse(A.value); } catch (e) { bad = true; I.showError(errA, A.value, e, { input: A, label: 'Original', onFix: () => I.fixInto(A), onJump: () => I.jumpTo(A, e.pos) }); }
+  try { b = I.parse(B.value); } catch (e) { bad = true; I.showError(errB, B.value, e, { input: B, label: 'Modified', onFix: () => I.fixInto(B), onJump: () => I.jumpTo(B, e.pos) }); }
   if (bad) { box.hidden = true; I.setStatus(st, 'err', 'Invalid JSON. Fix it first, then we compare.'); return; }
 
   const changes = I.diff(a, b, LIMIT);

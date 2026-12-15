@@ -402,16 +402,63 @@ if (typeof document !== 'undefined') {
     box.append(el('span', 'dot'), el('span', 'st-msg', msg));
     if (meta) box.append(el('span', 'st-meta', meta));
   }
+  const lineHeight = ta => parseFloat(getComputedStyle(ta).lineHeight) || 21;
+  function scrollToLine(ta, line) { ta.scrollTop = Math.max(0, (line - 4) * lineHeight(ta)); }
   function jumpTo(ta, pos) {
     ta.focus();
     ta.setSelectionRange(pos, Math.min(pos + 1, ta.value.length));
-    const { line } = lineCol(ta.value, pos);
-    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21;
-    ta.scrollTop = Math.max(0, (line - 4) * lh);
+    scrollToLine(ta, lineCol(ta.value, pos).line);
   }
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Error marker: a red band + dot on the bad line, and a clickable tick on the right edge
+     showing where the error sits in the whole document. */
+  function placeMark(ta) {
+    if (!ta._band || ta._errLine == null) return;
+    const cs = getComputedStyle(ta), lh = lineHeight(ta), pt = parseFloat(cs.paddingTop) || 0;
+    const top = ta.offsetTop + pt + (ta._errLine - 1) * lh - ta.scrollTop;
+    const inView = top >= ta.offsetTop - lh / 2 && top <= ta.offsetTop + ta.clientHeight - lh / 2;
+    ta._band.style.top = top + 'px';
+    ta._band.style.height = lh + 'px';
+    ta._band.classList.toggle('off', !inView);
+    const frac = ta._lines > 1 ? (ta._errLine - 1) / (ta._lines - 1) : 0;
+    ta._tick.style.top = (ta.offsetTop + 6 + frac * Math.max(0, ta.clientHeight - 22)) + 'px';
+  }
+  function markError(ta, text, pos) {
+    if (!ta._band) {
+      const pane = ta.parentElement;
+      ta._band = el('div', 'err-band'); ta._band.append(el('span', 'err-dot'));
+      ta._tick = el('button', 'err-tick'); ta._tick.type = 'button';
+      ta._tick.title = 'Jump to the error'; ta._tick.setAttribute('aria-label', 'Jump to the error');
+      ta._tick.addEventListener('click', () => jumpTo(ta, ta._errPos));
+      pane.append(ta._band, ta._tick);
+      ta.addEventListener('scroll', () => placeMark(ta), { passive: true });
+      window.addEventListener('resize', () => placeMark(ta));
+      if (window.ResizeObserver) new ResizeObserver(() => placeMark(ta)).observe(ta);
+    }
+    let lines = 1;
+    for (let k = text.indexOf('\n'); k !== -1; k = text.indexOf('\n', k + 1)) lines++;
+    ta._errLine = lineCol(text, pos).line; ta._errPos = pos; ta._lines = lines;
+    ta._band.hidden = false; ta._tick.hidden = false;
+    placeMark(ta);
+  }
+  function clearMark(ta) {
+    if (!ta || !ta._band) return;
+    ta._band.hidden = true; ta._tick.hidden = true; ta._errLine = null;
+  }
+  function hideError(box) {
+    box.hidden = true;
+    if (box._input) { clearMark(box._input); box._input._bulk = false; }
+  }
+
   function showError(box, text, err, o) {
     o = o || {};
     box.textContent = ''; box.hidden = false;
+    const hasPos = err && typeof err.pos === 'number';
+    if (o.input) {
+      box._input = o.input;
+      if (hasPos) markError(o.input, text, Math.min(err.pos, text.length)); else clearMark(o.input);
+    }
     const head = el('div', 'err-h');
     head.append(el('strong', null, (o.label ? o.label + ': ' : '') + (err && err.message ? err.message : 'Invalid JSON')));
     box.append(head);
@@ -437,6 +484,13 @@ if (typeof document !== 'undefined') {
     if (o.onFix) { const b = el('button', 'btn btn-sm', 'Fix it for me'); b.type = 'button'; b.onclick = o.onFix; actions.append(b); }
     if (o.onJump && err && typeof err.pos === 'number') { const b = el('button', 'btn btn-sm btn-secondary', 'Show me'); b.type = 'button'; b.onclick = o.onJump; actions.append(b); }
     if (actions.childElementCount) box.append(actions);
+    /* After a paste, drop, file open, sample or Cmd+Enter (not while typing), take the user to the problem. */
+    if (o.input && o.input._bulk) {
+      o.input._bulk = false;
+      if (hasPos) { scrollToLine(o.input, o.input._errLine); placeMark(o.input); }
+      const r = box.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) box.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
   }
   function fixInto(ta, indent) {
     const text = ta.value;
@@ -444,7 +498,11 @@ if (typeof document !== 'undefined') {
     try { parse(text); toast('Already valid. Nothing to fix.'); return true; } catch (_) {}
     let data;
     try { data = parse(repair(text)); }
-    catch (_) { toast('Couldn\u2019t fix this one automatically. Check the error below.'); return false; }
+    catch (_) {
+      toast('Couldn\u2019t fix this one automatically. Check the error below.');
+      ta._bulk = true; ta.dispatchEvent(new Event('input', { bubbles: true }));
+      return false;
+    }
     setValue(ta, stringify(data, indent === undefined ? 2 : indent));
     toast(`Fixed. You\u2019re welcome. (${MOD}+Z to undo)`);
     return true;
@@ -503,7 +561,15 @@ if (typeof document !== 'undefined') {
     box.append(treeNode(null, data, '$', 0, opt || {}));
   }
 
-  Object.assign(IHJ, { $, el, MOD, toast, copy, download, setValue, setStatus, jumpTo, showError, fixInto, radio, renderTree });
+  Object.assign(IHJ, { $, el, MOD, toast, copy, download, setValue, setStatus, jumpTo, showError, hideError, fixInto, radio, renderTree });
+
+  /* Remember whether a textarea's latest change was a bulk change (paste/drop/sample) or typing. */
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t || t.tagName !== 'TEXTAREA') return;
+    const it = e.inputType || '';
+    if (!it || /FromPaste|FromDrop|Replacement/.test(it) || (e.data && e.data.length > 1)) t._bulk = true;
+  }, true);
 
   /* ---- Global wiring via data attributes ---- */
   document.addEventListener('click', e => {
@@ -557,7 +623,11 @@ if (typeof document !== 'undefined') {
     if (z && f) { setValue(z, await f.text()); toast('Opened ' + f.name + ' (locally, not uploaded)'); }
   });
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); document.dispatchEvent(new CustomEvent('ihj:run')); }
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      document.querySelectorAll('textarea[data-drop]').forEach(t => { t._bulk = true; });
+      document.dispatchEvent(new CustomEvent('ihj:run'));
+    }
   });
 }
 

@@ -60,14 +60,14 @@ function preview(cols, matrix) {
 
 function run() {
   const text = inp.value;
-  errBox.hidden = true;
+  I.hideError(errBox);
   if (!text.trim()) { out.value = ''; prev.hidden = true; I.setStatus(st, '', 'Paste a JSON array, or an object that contains one.'); return; }
   let data;
   try { data = I.parse(text); }
   catch (e) {
     out.value = ''; prev.hidden = true;
     I.setStatus(st, 'err', 'Invalid JSON. Fix it first, then we\u2019ll talk spreadsheets.');
-    I.showError(errBox, text, e, { onFix: () => I.fixInto(inp), onJump: () => I.jumpTo(inp, e.pos) });
+    I.showError(errBox, text, e, { input: inp, onFix: () => I.fixInto(inp), onJump: () => I.jumpTo(inp, e.pos) });
     return;
   }
   const d = DELIMS[I.radio('delim')] || ',';

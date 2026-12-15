@@ -19,14 +19,14 @@ function clearOut() { ok = false; out.value = ''; tree.textContent = ''; }
 
 function run() {
   const text = inp.value;
-  errBox.hidden = true;
+  I.hideError(errBox);
   if (!text.trim()) { clearOut(); I.setStatus(st, '', 'Paste some JSON. We promise not to judge. (We will judge.)'); return; }
   try { data = I.parse(text); ok = true; }
   catch (e) {
     clearOut();
     const lc = typeof e.pos === 'number' ? I.lineCol(text, e.pos) : null;
     I.setStatus(st, 'err', 'Invalid JSON. Classic.' + (lc ? ` Line ${lc.line}, column ${lc.col}.` : ''), I.size(text.length));
-    I.showError(errBox, text, e, { onFix: fix, onJump: () => I.jumpTo(inp, e.pos) });
+    I.showError(errBox, text, e, { input: inp, onFix: fix, onJump: () => I.jumpTo(inp, e.pos) });
     return;
   }
   render();
