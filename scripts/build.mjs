@@ -9,7 +9,7 @@ const SITE = 'https://ihatejson.dev';
 const YEAR = new Date().getFullYear();
 // Support link (Buy Me a Coffee, Ko-fi or GitHub Sponsors). Empty hides every support link.
 const SUPPORT = 'https://ko-fi.com/iloveprivacy977';
-const supportLink = (text) => SUPPORT ? `<a class="support-link" href="${SUPPORT}" target="_blank" rel="noopener">${text}</a>` : '';
+const CUP = '<svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M8 2.5c-.6.8.6 1.7 0 2.5M12 2.5c-.6.8.6 1.7 0 2.5"/><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 21h8"/></svg>';
 const UPDATED = 'December 15, 2026';
 
 // The browser enforces this: the page cannot send data anywhere (connect-src 'none').
@@ -286,6 +286,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/<
   <div class="nav-in">
     <a class="logo" href="${href('')}">ihate<span>{json}</span></a>
     <div class="nav-links">${nav}</div>
+    ${SUPPORT ? `<a class="support-btn" href="${SUPPORT}" target="_blank" rel="noopener" title="Support ihatejson on Ko-fi">${CUP}<span>Support</span></a>` : ''}
     <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">${ICON.theme}</button>
   </div>
 </nav>
@@ -318,7 +319,6 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
     <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="${href('privacy/')}">How we guarantee this</a>.</p>
     <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
     <p class="footer-more"><strong>More free tools:</strong> <a href="https://ihatepdf.dev">ihatepdf.dev</a>. Merge, split, sign and convert PDFs, privately in your browser.</p>
-${SUPPORT ? `    <p class="footer-support">ihatejson is free, with no ads and no tracking. If it helped you, ${supportLink('keep it free ♥')}.</p>\n` : ''}    <div class="footer-row">
       <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON.</span>
       <nav aria-label="Footer">${TOOLS.map(t => `<a href="${href(t.slug)}">${t.name}</a>`).join('')}<a href="${href('privacy/')}">Privacy</a></nav>
     </div>
