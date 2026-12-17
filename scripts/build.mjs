@@ -315,7 +315,7 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
     <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="${href('privacy/')}">How we guarantee this</a>.</p>
     <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
     <div class="footer-row">
-      <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON.</span>
+      <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON. Developed by <strong>Muish Labs</strong>.</span>
       <nav aria-label="Footer">${TOOLS.map(t => `<a href="${href(t.slug)}">${t.name}</a>`).join('')}<a href="${href('privacy/')}">Privacy</a></nav>
     </div>
   </div>
