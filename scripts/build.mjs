@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ihatejson.dev';
 const YEAR = new Date().getFullYear();
+// Support link (Buy Me a Coffee, Ko-fi or GitHub Sponsors). Empty hides every support link.
+const SUPPORT = 'https://ko-fi.com/iloveprivacy977';
+const supportLink = (text) => SUPPORT ? `<a class="support-link" href="${SUPPORT}" target="_blank" rel="noopener">${text}</a>` : '';
 const UPDATED = 'December 15, 2026';
 
 // The browser enforces this: the page cannot send data anywhere (connect-src 'none').
@@ -315,7 +318,7 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
     <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="${href('privacy/')}">How we guarantee this</a>.</p>
     <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
     <p class="footer-more"><strong>More free tools:</strong> <a href="https://ihatepdf.dev">ihatepdf.dev</a>. Merge, split, sign and convert PDFs, privately in your browser.</p>
-    <div class="footer-row">
+${SUPPORT ? `    <p class="footer-support">ihatejson is free, with no ads and no tracking. If it helped you, ${supportLink('keep it free ♥')}.</p>\n` : ''}    <div class="footer-row">
       <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON.</span>
       <nav aria-label="Footer">${TOOLS.map(t => `<a href="${href(t.slug)}">${t.name}</a>`).join('')}<a href="${href('privacy/')}">Privacy</a></nav>
     </div>

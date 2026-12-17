@@ -229,3 +229,7 @@ code{font:.9em var(--mono);background:var(--fill);padding:.1em .4em;border-radiu
   .d-badge{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Support link ---------- */
+.support-link{font-weight:600;color:#e23b7a}
+.footer .support-link{color:#e23b7a}
