@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ihatejson.dev';
 const YEAR = new Date().getFullYear();
 // Support link (Buy Me a Coffee, Ko-fi or GitHub Sponsors). Empty hides every support link.
-const SUPPORT = 'https://ko-fi.com/iloveprivacy977';
+const SUPPORT = '';
 const CUP = '<svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="steam" d="M8 2.5c-.6.8.6 1.7 0 2.5M12 2.5c-.6.8.6 1.7 0 2.5"/><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 21h8"/></svg>';
 const UPDATED = 'December 15, 2026';
 
