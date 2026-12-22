@@ -17,8 +17,8 @@
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=0577ed3064">
-<script src="../assets/theme.js?v=0577ed3064"></script>
+<link rel="stylesheet" href="../assets/style.css?v=fd6c1cd5d6">
+<script src="../assets/theme.js?v=fd6c1cd5d6"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to TypeScript Interface Generator","url":"https://ihatejson.dev/json-to-typescript/","description":"Generate TypeScript interfaces or types from JSON. Merges array items, detects optional fields and nullable values. Private, runs 100% in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are arrays of objects handled?","acceptedAnswer":{"@type":"Answer","text":"Every item in the array is merged into one interface. A key that appears in only some items becomes optional (key?: type), and a value that is sometimes null becomes type | null."}},{"@type":"Question","name":"Does it create separate interfaces for nested objects?","acceptedAnswer":{"@type":"Answer","text":"Yes. Nested objects get their own named interfaces (posts → Post, categories → Category), and identical shapes are reused instead of duplicated."}},{"@type":"Question","name":"interface or type?","acceptedAnswer":{"@type":"Answer","text":"Both work the same for data shapes. Interfaces are the default. Switch on “Use type aliases” if your codebase prefers type."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your JSON, which may well be a real API response with real customer data, never leaves your browser."}}]}</script>
 </head>
@@ -98,16 +98,33 @@
 </main>
 <footer class="footer">
   <div class="footer-in">
-    <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="../privacy/">How we guarantee this</a>.</p>
-    <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
-    <p class="footer-more"><strong>More free tools:</strong> <a href="https://ihatepdf.dev">ihatepdf.dev</a>. Merge, split, sign and convert PDFs, privately in your browser.</p>
-    <p class="footer-contact">Found a bug, have an idea, or want to sponsor ihatejson? Email <!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off-->.</p>
-      <span>Copyright © 2026 ihatejson. Made by people who also hate JSON.</span>
-      <nav aria-label="Footer"><a href="../">JSON Formatter</a><a href="../json-to-csv/">JSON to CSV</a><a href="../csv-to-json/">CSV to JSON</a><a href="../json-to-yaml/">JSON to YAML</a><a href="../json-to-typescript/">JSON to TypeScript</a><a href="../json-diff/">JSON Diff</a><a href="../privacy/">Privacy</a></nav>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="../">ihate<span>{json}</span></a>
+        <p><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking.</p>
+        <a class="footer-link" href="../privacy/">How we guarantee this →</a>
+      </div>
+      <nav class="footer-col footer-tools" aria-label="Tools">
+        <p class="footer-h">Tools</p>
+        <ul><li><a href="../">JSON Formatter</a></li><li><a href="../json-to-csv/">JSON to CSV</a></li><li><a href="../csv-to-json/">CSV to JSON</a></li><li><a href="../json-to-yaml/">JSON to YAML</a></li><li><a href="../json-to-typescript/">JSON to TypeScript</a></li><li><a href="../json-diff/">JSON Diff</a></li></ul>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-h">More</p>
+        <ul>
+          <li><a href="https://ihatepdf.dev">ihatepdf.dev</a><small>PDF tools, same privacy</small></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off--><small>Bugs, ideas, sponsorship</small></li>
+          <li><a href="https://github.com/sponsors/mukulgupta977" target="_blank" rel="noopener">Support ihatejson</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-row">
+      <span>© 2026 ihatejson. Made by people who also hate JSON.</span>
+      <span>Provided as is, without warranty. Always double-check important data before relying on it.</span>
     </div>
   </div>
 </footer>
-<script src="../assets/core.js?v=0577ed3064"></script>
-<script src="../assets/json-to-typescript.js?v=0577ed3064"></script>
+<script src="../assets/core.js?v=fd6c1cd5d6"></script>
+<script src="../assets/json-to-typescript.js?v=fd6c1cd5d6"></script>
 </body>
 </html>

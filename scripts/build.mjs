@@ -323,12 +323,28 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
 </main>
 <footer class="footer">
   <div class="footer-in">
-    <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="${href('privacy/')}">How we guarantee this</a>.</p>
-    <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
-    <p class="footer-more"><strong>More free tools:</strong> <a href="https://ihatepdf.dev">ihatepdf.dev</a>. Merge, split, sign and convert PDFs, privately in your browser.</p>
-    <p class="footer-contact">Found a bug, have an idea, or want to sponsor ihatejson? Email <!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off-->.</p>
-      <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON.</span>
-      <nav aria-label="Footer">${TOOLS.map(t => `<a href="${href(t.slug)}">${t.name}</a>`).join('')}<a href="${href('privacy/')}">Privacy</a></nav>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="${href('')}">ihate<span>{json}</span></a>
+        <p><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking.</p>
+        <a class="footer-link" href="${href('privacy/')}">How we guarantee this →</a>
+      </div>
+      <nav class="footer-col footer-tools" aria-label="Tools">
+        <p class="footer-h">Tools</p>
+        <ul>${TOOLS.map(t => `<li><a href="${href(t.slug)}">${t.name}</a></li>`).join('')}</ul>
+      </nav>
+      <div class="footer-col">
+        <p class="footer-h">More</p>
+        <ul>
+          <li><a href="https://ihatepdf.dev">ihatepdf.dev</a><small>PDF tools, same privacy</small></li>
+          <li><a href="${href('privacy/')}">Privacy</a></li>
+          <li><!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off--><small>Bugs, ideas, sponsorship</small></li>
+${SUPPORT ? `          <li><a href="${SUPPORT}" target="_blank" rel="noopener">Support ihatejson</a></li>\n` : ''}        </ul>
+      </div>
+    </div>
+    <div class="footer-row">
+      <span>© ${YEAR} ihatejson. Made by people who also hate JSON.</span>
+      <span>Provided as is, without warranty. Always double-check important data before relying on it.</span>
     </div>
   </div>
 </footer>
