@@ -1,10 +1,15 @@
 // Generates every HTML page from one template.  Run:  node scripts/build.mjs
 // The output is plain static HTML, ready for GitHub Pages. No dependencies.
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// Cache-busting version: a hash of our own assets, appended as ?v= to CSS and JS links.
+const V = (() => { const h = createHash('sha256'); const dir = join(ROOT, 'assets'); for (const f of readdirSync(dir).filter(f => /\.(css|js)$/.test(f)).sort()) h.update(f).update(readFileSync(join(dir, f))); return h.digest('hex').slice(0, 10); })();
 const SITE = 'https://ihatejson.dev';
 const YEAR = new Date().getFullYear();
 // Support link (Buy Me a Coffee, Ko-fi or GitHub Sponsors). Empty hides every support link.
@@ -276,8 +281,8 @@ function render(p) {
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${r}assets/style.css">
-<script src="${r}assets/theme.js"></script>
+<link rel="stylesheet" href="${r}assets/style.css?v=${V}">
+<script src="${r}assets/theme.js?v=${V}"></script>
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
@@ -324,8 +329,8 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
     </div>
   </div>
 </footer>
-<script src="${r}assets/core.js"></script>
-${p.script ? `<script src="${r}assets/${p.script}"></script>\n` : ''}</body>
+<script src="${r}assets/core.js?v=${V}"></script>
+${p.script ? `<script src="${r}assets/${p.script}?v=${V}"></script>\n` : ''}</body>
 </html>
 `;
 }
