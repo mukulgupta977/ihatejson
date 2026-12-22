@@ -247,7 +247,7 @@ const pages = [
   <p>ihatejson is provided “as is”, without warranty of any kind. We do our best to make conversions accurate, but please double-check anything important before relying on it.</p>
   <p class="updated">Last updated: ${UPDATED}</p>
   <h2>Contact</h2>
-  <p>Questions, bug reports, ideas or sponsorship: email <a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a>. If you write to us, we receive your email address and your message, just like any email, and use them only to reply. Please don’t attach private files: describe the problem instead.</p>
+  <p>Questions, bug reports, ideas or sponsorship: email <!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off-->. If you write to us, we receive your email address and your message, just like any email, and use them only to reply. Please don’t attach private files: describe the problem instead.</p>
 </article>`,
     faq: [],
   },
@@ -326,7 +326,7 @@ ${others.map(t => `    <a class="tool-card" href="${href(t.slug)}"><h3>${t.name}
     <p class="footer-privacy"><strong>Your data stays with you.</strong> ihatejson runs entirely in your browser. We never upload, store, log or see anything you paste. No accounts, no cookies, no tracking. <a href="${href('privacy/')}">How we guarantee this</a>.</p>
     <p>Provided as is, without warranty. Always double-check important data before relying on it.</p>
     <p class="footer-more"><strong>More free tools:</strong> <a href="https://ihatepdf.dev">ihatepdf.dev</a>. Merge, split, sign and convert PDFs, privately in your browser.</p>
-    <p class="footer-contact">Found a bug, have an idea, or want to sponsor ihatejson? Email <a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a>.</p>
+    <p class="footer-contact">Found a bug, have an idea, or want to sponsor ihatejson? Email <!--email_off--><a href="mailto:hello@ihatejson.dev">hello@ihatejson.dev</a><!--/email_off-->.</p>
       <span>Copyright © ${YEAR} ihatejson. Made by people who also hate JSON.</span>
       <nav aria-label="Footer">${TOOLS.map(t => `<a href="${href(t.slug)}">${t.name}</a>`).join('')}<a href="${href('privacy/')}">Privacy</a></nav>
     </div>
